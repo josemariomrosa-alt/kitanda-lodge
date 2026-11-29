@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitanda Lodge · Mossuril</title>
+<meta name="description" content="Kitanda Lodge, em Mossuril, Nampula. Quartos limpos e tranquilos, com casa de banho privada, a poucos quilómetros da Ilha de Moçambique. Reservas por WhatsApp: +258 84 901 8520.">
+<meta name="theme-color" content="#6E2A22">
+<meta property="og:title" content="Kitanda Lodge · Mossuril">
+<meta property="og:description" content="Quartos desde 2.500 MT por noite, pequeno-almoço incluído. Mossuril, perto da Ilha de Moçambique. Reserve pelo WhatsApp: 84 901 8520.">
+<meta property="og:image" content="images/entrada-mural.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236E2A22'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%23F4EEE3'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/por-do-sol.webp" type="image/webp">
+
+<style>
+:root{
+  --cream:#F4EEE3;
+  --sand:#E9DFCF;
+  --paper:#FBF8F2;
+  --oxblood:#6E2A22;      /* chão encerado dos quartos */
+  --oxblood-deep:#4E1C17;
+  --wood:#5A3A22;         /* madeira da cabeceira e mesinhas */
+  --rattan:#C9A46A;       /* palhinha entrançada */
+  --ink:#1F1A16;
+  --muted:#6B6158;
+  --line:rgba(31,26,22,.14);
+  --wa:#1FAF5A;
+  --radius:4px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--cream);color:var(--ink);font-family:"Karla",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--oxblood)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:var(--radius);font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--oxblood);color:var(--cream)}
+.btn-primary:hover{background:var(--oxblood-deep)}
+.btn-ghost{border-color:rgba(244,238,227,.6);color:var(--cream)}
+.btn-ghost:hover{background:rgba(244,238,227,.12)}
+
+/* faixa entrançada — inspirada na palhinha das cabeceiras */
+.weave{height:18px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cg fill='none' stroke='%23C9A46A' stroke-width='1.6'%3E%3Cpath d='M0 9 9 0 18 9 27 0 36 9M0 9 9 18 18 9 27 18 36 9'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/36px 18px;opacity:.9}
+
+/* ---------- HEADER ---------- */
+.header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),color .4s var(--ease);color:var(--cream)}
+.header.scrolled{background:rgba(244,238,227,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.brand b{font-family:"Fraunces",serif;font-weight:600;font-size:1.35rem;letter-spacing:.06em}
+.brand small{font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;margin-top:4px;opacity:.8}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{text-decoration:none;font-size:.92rem;font-weight:500;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{padding:.6em 1.1em}
+.header:not(.scrolled) .nav .btn{background:var(--cream);color:var(--oxblood)}
+.menu-toggle{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+.menu-toggle span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s var(--ease),opacity .3s}
+.menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .menu-toggle span:nth-child(2){opacity:0}
+.menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink);color:var(--cream)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
+.slide.active img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.55) 0%,rgba(20,14,10,.05) 35%,rgba(20,14,10,.35) 50%,rgba(20,14,10,.85) 100%);pointer-events:none}
+.hero-content{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(56px,9vh,96px)}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);max-width:12ch;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--rattan)}
+.hero p{max-width:46ch;font-size:1.08rem;opacity:.92;margin-bottom:28px}
+.hero .eyebrow{color:#E6C98F}
+.hero-content{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-dots{position:absolute;z-index:3;right:24px;bottom:clamp(56px,9vh,96px);display:flex;gap:10px}
+.hero-dots button{width:34px;height:3px;border:0;background:rgba(244,238,227,.35);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.hero-dots button::after{content:"";position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:left}
+.hero-dots button.active::after{animation:fill 6s linear forwards}
+.hero.paused .hero-dots button.active::after{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.hero-count{position:absolute;z-index:3;right:24px;top:96px;font-family:"Fraunces",serif;font-size:.95rem;opacity:.8;letter-spacing:.08em}
+
+/* ---------- SECÇÕES ---------- */
+section{position:relative}
+.section{padding:clamp(72px,11vw,130px) 0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,96px);align-items:center}
+.about h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:14px 0 22px}
+.about p{color:var(--muted);margin-bottom:16px;max-width:52ch}
+.about-figure{position:relative}
+.about-figure img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:var(--radius)}
+.about-figure figcaption{position:absolute;left:-28px;bottom:32px;background:var(--paper);padding:18px 22px;max-width:240px;font-size:.88rem;color:var(--muted);box-shadow:0 18px 40px -20px rgba(31,26,22,.35)}
+.about-figure figcaption b{display:block;font-family:"Fraunces",serif;color:var(--ink);font-weight:500;font-size:1.05rem;margin-bottom:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:34px}
+.facts div{padding:18px 12px 0 0}
+.facts b{display:block;font-family:"Fraunces",serif;font-weight:500;font-size:1.05rem}
+.facts span{font-size:.86rem;color:var(--muted)}
+
+/* Quartos */
+.rooms{background:var(--paper)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-top:12px}
+.section-head p{max-width:40ch;color:var(--muted)}
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.room{background:var(--cream);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.room-img{overflow:hidden;aspect-ratio:4/3}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.room:hover .room-img img{transform:scale(1.04)}
+.room-body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.price{font-family:"Fraunces",serif;color:var(--oxblood);font-size:1.05rem;margin-bottom:6px}
+.price small{font-family:"Karla",sans-serif;color:var(--muted);font-size:.8rem}
+.room h3{font-size:1.7rem;margin-bottom:8px}
+.room p{color:var(--muted);margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags li{list-style:none;font-size:.8rem;padding:.35em .8em;border:1px solid var(--line);border-radius:99px}
+.room .link{margin-top:auto;font-weight:600;color:var(--oxblood);text-decoration:none;display:inline-flex;gap:.5em;align-items:center}
+.room .link svg{transition:transform .3s var(--ease)}
+.room .link:hover svg{transform:translateX(4px)}
+
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.team{position:relative;background:var(--ink);color:var(--cream);overflow:hidden}
+.team img{width:100%;height:clamp(420px,62vw,720px);object-fit:cover;object-position:center 60%;opacity:.88}
+.team::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,10,.82) 0%,rgba(20,14,10,.35) 45%,rgba(20,14,10,0) 70%);pointer-events:none}
+.team-text{position:absolute;inset:auto 0 0 0;z-index:2;padding-bottom:clamp(40px,6vw,72px)}
+.team-text .eyebrow{color:#E6C98F}
+.team h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:12px 0 16px;max-width:14ch}
+.team p{max-width:42ch;opacity:.92;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+/* Detalhes / galeria */
+.details{background:var(--oxblood);color:var(--cream)}
+.details .eyebrow{color:var(--rattan)}
+.details .section-head p{color:rgba(244,238,227,.75)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:110px;gap:14px}
+.gallery button{border:0;padding:0;cursor:zoom-in;overflow:hidden;border-radius:var(--radius);background:var(--oxblood-deep);position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .4s}
+.gallery button:hover img{transform:scale(1.05)}
+.gallery button span{position:absolute;left:12px;bottom:10px;font-size:.78rem;letter-spacing:.06em;background:rgba(31,26,22,.55);padding:.25em .6em;border-radius:2px;opacity:0;transform:translateY(6px);transition:all .35s var(--ease)}
+.gallery button:hover span,.gallery button:focus-visible span{opacity:1;transform:none}
+.g1{grid-column:1/6;grid-row:span 4}
+.g2{grid-column:6/13;grid-row:span 3}
+.g3{grid-column:6/9;grid-row:span 3}
+.g4{grid-column:9/13;grid-row:span 3}
+.g5{grid-column:1/6;grid-row:span 2}
+
+/* Localização */
+.place{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,80px);align-items:start}
+.place h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:12px 0 20px}
+.place p{color:var(--muted);margin-bottom:16px}
+.place ol{list-style:none;border-top:1px solid var(--line)}
+.place li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.place li b{font-family:"Fraunces",serif;font-weight:500}
+.place li span{color:var(--muted);font-size:.95rem}
+.map{aspect-ratio:1/1;width:100%;border:0;border-radius:var(--radius);filter:sepia(.25) saturate(.85);background:var(--sand)}
+
+/* Reserva */
+.booking{background:var(--sand)}
+.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,80px)}
+.booking h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:12px 0 20px}
+.booking p{color:var(--muted);margin-bottom:22px}
+.contact-line{display:flex;flex-direction:column;gap:6px;padding:22px 0;border-top:1px solid var(--line)}
+.contact-line small{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.contact-line a{font-family:"Fraunces",serif;font-size:1.6rem;text-decoration:none}
+.contact-line a:hover{color:var(--oxblood)}
+form{background:var(--paper);padding:clamp(24px,4vw,40px);border-radius:var(--radius);display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:.8rem;font-weight:600;letter-spacing:.04em}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:.8em .9em;width:100%;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6158' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--oxblood);box-shadow:0 0 0 3px rgba(110,42,34,.14)}
+.estimate{grid-column:1/-1;line-height:1.5;background:var(--cream);border-left:3px solid var(--rattan);padding:12px 14px;font-size:.92rem;color:var(--muted)}
+.estimate:empty{display:none}
+.estimate b{color:var(--ink);font-family:"Fraunces",serif;font-weight:500;font-size:1.1rem}
+.check{flex-direction:row;align-items:center;gap:10px;grid-column:1/-1;font-size:.95rem;cursor:pointer}
+.check input{width:20px;height:20px;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--oxblood)}
+.check small{color:var(--muted)}
+.form-note{grid-column:1/-1;font-size:.84rem;color:var(--muted)}
+.form-error{grid-column:1/-1;color:#A3271B;font-size:.9rem;min-height:1.2em}
+form .btn{grid-column:1/-1;justify-content:center;padding:1.05em;font-size:1rem;background:var(--wa);color:#fff}
+form .btn:hover{background:#178a47}
+
+/* Footer */
+.footer{background:var(--ink);color:rgba(244,238,227,.75);padding:64px 0 28px;font-size:.92rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(244,238,227,.12)}
+.footer .brand{color:var(--cream);margin-bottom:16px}
+.footer h4{font-family:"Karla",sans-serif;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rattan);margin-bottom:14px;font-weight:600}
+.footer ul{list-style:none;display:grid;gap:8px}
+.footer a{text-decoration:none}.footer a:hover{color:var(--cream)}
+.footer-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:24px;font-size:.82rem;flex-wrap:wrap}
+
+/* WhatsApp flutuante */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:pulse 2.4s var(--ease) infinite}
+.wa-float::after{animation-delay:1.2s}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.75);opacity:0}}
+.wa-float .tip{position:absolute;right:76px;white-space:nowrap;background:var(--ink);color:var(--cream);font-size:.82rem;padding:.5em .8em;border-radius:3px;opacity:0;transform:translateX(6px);transition:all .3s var(--ease);pointer-events:none}
+.wa-float:hover .tip{opacity:1;transform:none}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,14,10,.92);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-height:86vh;max-width:min(1100px,100%);object-fit:contain;border-radius:2px}
+.lightbox button{position:absolute;background:none;border:0;color:var(--cream);cursor:pointer;font-size:2rem;width:56px;height:56px}
+.lb-close{top:12px;right:12px}.lb-prev{left:8px;top:50%;transform:translateY(-50%)}.lb-next{right:8px;top:50%;transform:translateY(-50%)}
+.lb-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(244,238,227,.8);font-size:.9rem}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:900px){
+  .about,.place,.booking-grid{grid-template-columns:1fr}
+  .about-figure{order:-1}
+  .about-figure figcaption{left:16px;bottom:16px}
+  .room-grid,.grid-3{grid-template-columns:1fr}
+  .team img{height:auto;aspect-ratio:4/3}
+  .team::after{display:none}
+  .team img{opacity:1}
+  .team-text{position:relative;padding-top:32px;padding-bottom:56px}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .g1,.g2,.g3,.g4,.g5{grid-column:auto;grid-row:span 2}
+  .g2{grid-column:1/-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid > div:first-child{grid-column:1/-1}
+  .map{aspect-ratio:4/3}
+}
+@media (max-width:760px){
+  .menu-toggle{display:block}
+  .nav{position:fixed;inset:72px 0 auto 0;background:var(--cream);color:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 24px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3);transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .35s var(--ease)}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .nav a::after{display:none}
+  .nav .btn{margin-top:16px;justify-content:center;padding:1em;border:0;background:var(--oxblood)!important;color:var(--cream)!important}
+  .menu-open .nav{transform:none;opacity:1;visibility:visible}
+  .menu-open .header{background:var(--cream);color:var(--ink)}
+  body{font-size:16px}
+  .hero-dots{left:24px;right:auto;bottom:24px}
+  .hero-content{padding-bottom:64px}
+  .hero-count{top:88px}
+  form{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .facts b{font-size:.95rem}
+  .place li{grid-template-columns:1fr;gap:2px}
+  .wa-float{width:56px;height:56px;right:16px;bottom:16px}
+  .wa-float .tip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Kitanda Lodge — início">
+      <b>KITANDA</b><small>Lodge · Mossuril</small>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#lodge">O lodge</a>
+      <a href="#quartos">Quartos</a>
+      <a href="#espacos">Eventos</a>
+      <a href="#onde">Onde estamos</a>
+      <a href="#reserva" class="btn btn-primary">Reservar</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-label="Fotografias do Kitanda Lodge">
+    <div class="slide active">
+      <picture><source srcset="images/por-do-sol.webp" type="image/webp"><img src="images/por-do-sol.jpg" alt="Pôr do sol sobre a baía de Mossuril" style="object-position:center 62%"></picture>
+    </div>
+    <div class="slide">
+      <picture><source srcset="images/entrada-mural.webp" type="image/webp"><img src="images/entrada-mural.jpg" alt="Muro de entrada do Kitanda Lodge com mural de praia, palmeira e sol" loading="lazy" style="object-position:center 45%"></picture>
+    </div>
+    <div class="slide">
+      <picture><source srcset="images/fachada-quartos.webp" type="image/webp"><img src="images/fachada-quartos.jpg" alt="Alpendre dos quartos, com colunas e muretes em pedra" loading="lazy" style="object-position:center 55%"></picture>
+    </div>
+    <div class="slide">
+      <picture><source srcset="images/quarto-branco-dia.webp" type="image/webp"><img src="images/quarto-branco-dia.jpg" alt="Quarto com luz natural, cama de casal e prateleiras de cabeceira" loading="lazy" style="object-position:center 60%"></picture>
+    </div>
+    <div class="slide">
+      <picture><source srcset="images/praia.webp" type="image/webp"><img src="images/praia.jpg" alt="Mar azul-turquesa e rochas da costa de Mossuril" loading="lazy" style="object-position:center 40%"></picture>
+    </div>
+
+    <div class="hero-count" aria-hidden="true"><span id="slideNum">01</span> / 05</div>
+
+    <div class="hero-content">
+      <div class="wrap">
+        <span class="eyebrow">Mossuril · Nampula · Moçambique</span>
+        <h1>Descanse do lado de cá da <em>baía</em>.</h1>
+        <p>Quartos limpos, silenciosos e cuidados ao pormenor, a poucos quilómetros da Ilha de Moçambique. <b>Desde 2.500 MT por quarto e por noite, com pequeno-almoço.</b></p>
+        <div class="hero-actions">
+          <a href="#reserva" class="btn btn-primary">Pedir reserva</a>
+          <a href="#quartos" class="btn btn-ghost">Ver quartos</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Escolher fotografia"></div>
+  </section>
+
+  <div class="weave" aria-hidden="true"></div>
+
+  <!-- O LODGE -->
+  <section class="section" id="lodge">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow reveal">O lodge</span>
+        <h2 class="reveal d1">Um lodge simples, tratado como se fosse a nossa casa.</h2>
+        <p class="reveal d2">No Kitanda, cada quarto é preparado à mão: lençóis brancos lavados, toalhas bordadas com o nosso nome, sabonete à sua espera em cima da cama. Nada de corredores impessoais — aqui sabe-se o nome de quem chega.</p>
+        <p class="reveal d2">Os quartos abrem para um alpendre com colunas de pedra. Lá dentro: madeira, palhinha entrançada, mosaicos nos espelhos. É simples, e é com cuidado.</p>
+        <div class="facts reveal d3">
+          <div><b>Privada</b><span>Casa de banho em cada quarto</span></div>
+          <div><b>2.500–3.000 MT</b><span>Por quarto/noite, com pequeno-almoço</span></div>
+          <div><b>WhatsApp</b><span>Reserva directa, sem intermediários</span></div>
+        </div>
+      </div>
+      <figure class="about-figure reveal d1">
+        <picture><source srcset="images/fachada-quartos.webp" type="image/webp"><img src="images/fachada-quartos.jpg" alt="Alpendre dos quartos com colunas de pedra" loading="lazy" style="object-position:40% center"></picture>
+        <figcaption><b>Pedra e sombra</b>Cada quarto tem a porta virada para o alpendre.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- QUARTOS -->
+  <section class="section rooms" id="quartos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Quartos</span>
+          <h2 class="reveal d1">Dois ambientes, o mesmo cuidado.</h2>
+        </div>
+        <p class="reveal d2">Todos os quartos têm cama de casal, casa de banho privada e televisão. Entre <b>2.500 e 3.000 MT por quarto e por noite</b>, consoante o quarto, <b>com pequeno-almoço incluído</b>. Cama extra disponível — preço sob consulta.</p>
+      </div>
+
+      <div class="room-grid">
+        <article class="room reveal">
+          <div class="room-img"><picture><source srcset="images/quarto-branco-dia.webp" type="image/webp"><img src="images/quarto-branco-dia.jpg" alt="Quarto Branco com luz natural" loading="lazy" style="object-position:center 88%"></picture></div>
+          <div class="room-body">
+            <span class="price">2.500 – 3.000 MT <small>/ quarto / noite · pequeno-almoço incluído</small></span>
+            <h3>Quarto Branco</h3>
+            <p>Luminoso e sereno. Cabeceira com luz embutida, prateleiras de apoio de cada lado e mesa de trabalho com cadeira.</p>
+            <ul class="tags"><li>Cama de casal</li><li>Luz de leitura</li><li>Mesa e cadeira</li><li>TV</li><li>WC privado</li></ul>
+            <a href="#reserva" class="link" data-room="Quarto Branco">Reservar este quarto
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="room reveal d1">
+          <div class="room-img"><picture><source srcset="images/quarto-amarelo.webp" type="image/webp"><img src="images/quarto-amarelo.jpg" alt="Quarto Clássico com paredes amarelas" loading="lazy" style="object-position:center 60%"></picture></div>
+          <div class="room-body">
+            <span class="price">2.500 – 3.000 MT <small>/ quarto / noite · pequeno-almoço incluído</small></span>
+            <h3>Quarto Clássico</h3>
+            <p>Paredes cor de areia quente, cabeceira em madeira e palhinha entrançada, duas mesinhas de cabeceira e candeeiro.</p>
+            <ul class="tags"><li>Cama de casal</li><li>Mobiliário em madeira</li><li>Candeeiro</li><li>TV</li><li>WC privado</li></ul>
+            <a href="#reserva" class="link" data-room="Quarto Clássico">Reservar este quarto
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPAÇOS / SERVIÇOS -->
+  <section class="section" id="espacos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Para além do quarto</span>
+          <h2 class="reveal d1">Reuniões, catering e casamentos na praia.</h2>
+        </div>
+        <p class="reveal d2">Cada evento é diferente, por isso fazemos o orçamento à medida. Diga-nos a data, o número de pessoas e o que precisa — respondemos com uma proposta.</p>
+      </div>
+      <div class="room-grid grid-3">
+        <article class="room reveal">
+          <div class="room-img"><picture><source srcset="images/sala-reunioes.webp" type="image/webp"><img src="images/sala-reunioes.jpg" alt="Sala de reuniões com mesas forradas e cadeiras de banquete" loading="lazy"></picture></div>
+          <div class="room-body">
+            <h3>Reuniões e formações</h3>
+            <p>Sala para <b>até 40 pessoas</b>. Pacote por pessoa com sala, almoço e coffee-break, ou só os serviços de que precisar.</p>
+            <ul class="tags"><li>Até 40 pessoas</li><li>Sala + almoço + coffee-break</li><li>Alojamento para participantes</li></ul>
+            <a href="https://wa.me/258849018520?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20uma%20proposta%20para%20uma%20reuni%C3%A3o/forma%C3%A7%C3%A3o%20no%20Kitanda%20Lodge.%20Data%3A%20___%20%20N%C2%BA%20de%20pessoas%3A%20___" target="_blank" rel="noopener" class="link">Pedir proposta <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </article>
+        <article class="room reveal d1">
+          <div class="room-img"><picture><source srcset="images/refeicoes.webp" type="image/webp"><img src="images/refeicoes.jpg" alt="Mesa com salgados, bolo de chocolate e doces" loading="lazy"></picture></div>
+          <div class="room-body">
+            <h3>Catering</h3>
+            <p>Refeições, salgados, bolos e doces para eventos no lodge ou fora dele. Combinamos a ementa e as quantidades consigo.</p>
+            <ul class="tags"><li>Almoços e jantares</li><li>Salgados e doces</li><li>No lodge ou fora</li></ul>
+            <a href="https://wa.me/258849018520?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20de%20catering%20ao%20Kitanda%20Lodge.%20Data%3A%20___%20%20N%C2%BA%20de%20pessoas%3A%20___" target="_blank" rel="noopener" class="link">Pedir orçamento <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </article>
+        <article class="room reveal d2">
+          <div class="room-img"><picture><source srcset="images/por-do-sol.webp" type="image/webp"><img src="images/por-do-sol.jpg" alt="Pôr do sol sobre a baía de Mossuril" loading="lazy" style="object-position:center 65%"></picture></div>
+          <div class="room-body">
+            <h3>Casamentos na praia</h3>
+            <p>Cerimónia à beira da baía, com decoração e comida tratadas por nós. Os noivos e os convidados podem ficar alojados no lodge.</p>
+            <ul class="tags"><li>Decoração</li><li>Comida e bebida</li><li>Alojamento para convidados</li></ul>
+            <a href="https://wa.me/258849018520?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20casamentos%20na%20praia%20com%20o%20Kitanda%20Lodge.%20Data%3A%20___%20%20N%C2%BA%20de%20convidados%3A%20___" target="_blank" rel="noopener" class="link">Falar connosco <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALHES -->
+  <section class="section details" id="detalhes">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Detalhes</span>
+          <h2 class="reveal d1">O que se vê quando se entra.</h2>
+        </div>
+        <p class="reveal d2">Fotografias reais dos nossos quartos. Toque numa imagem para a ver maior.</p>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="g1 reveal" data-src="images/casa-de-banho-quartzo.jpg" data-cap="Casa de banho com coluna de quartzo rosa"><img src="images/casa-de-banho-quartzo.webp" alt="Casa de banho com coluna de quartzo rosa" loading="lazy"><span>Quartzo rosa</span></button>
+        <button class="g2 reveal d1" data-src="images/quarto-branco-secretaria.jpg" data-cap="Mesa de trabalho e espelho em mosaico"><img src="images/quarto-branco-secretaria.webp" alt="Mesa de trabalho, televisão e espelho em mosaico" loading="lazy"><span>Mesa de trabalho</span></button>
+        <button class="g3 reveal d2" data-src="images/toalha-coracao.jpg" data-cap="Toalha bordada, à sua espera"><img src="images/toalha-coracao.webp" alt="Toalha bordada Kitanda Lodge em forma de coração" loading="lazy" style="object-position:center 70%"><span>Boas-vindas</span></button>
+        <button class="g4 reveal d3" data-src="images/quarto-branco-noite.jpg" data-cap="Cabeceira iluminada, ao fim do dia"><img src="images/quarto-branco-noite.webp" alt="Cabeceira iluminada à noite" loading="lazy" style="object-position:center 40%"><span>Ao fim do dia</span></button>
+        <button class="g5 reveal d1" data-src="images/quarto-amarelo.jpg" data-cap="Cabeceira em madeira e palhinha"><img src="images/quarto-amarelo.webp" alt="Quarto com cabeceira de madeira e palhinha" loading="lazy" style="object-position:center 55%"><span>Madeira e palhinha</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPA -->
+  <section class="team" id="equipa">
+    <picture><source srcset="images/equipa.webp" type="image/webp"><img src="images/equipa.jpg" alt="Equipa do Kitanda Lodge, de uniforme amarelo e capulana, junto à baía de Mossuril" loading="lazy"></picture>
+    <div class="wrap team-text">
+      <span class="eyebrow reveal">Quem o recebe</span>
+      <h2 class="reveal d1">A equipa Kitanda.</h2>
+      <p class="reveal d2">São estas as pessoas que arrumam o seu quarto, preparam o pequeno-almoço e montam os seus eventos.</p>
+    </div>
+  </section>
+
+  <div class="weave" aria-hidden="true" style="background-color:var(--cream)"></div>
+
+  <!-- ONDE ESTAMOS -->
+  <section class="section" id="onde">
+    <div class="wrap place">
+      <div>
+        <span class="eyebrow reveal">Onde estamos</span>
+        <h2 class="reveal d1">Mossuril, em frente à Ilha.</h2>
+        <p class="reveal d2">Mossuril fica na costa de Nampula, do outro lado da baía da Ilha de Moçambique. É um ponto de partida tranquilo para conhecer a Ilha, a Cabaceira e as praias de Chocas.</p>
+        <ol class="reveal d3">
+          <li><b>Ilha de Moçambique</b><span>Cerca de 8 km por barco, ou uns 50 km por estrada.</span></li>
+          <li><b>Cabaceira Pequena</b><span>Igreja de Nossa Senhora dos Remédios, uma das construções europeias mais antigas do hemisfério sul.</span></li>
+          <li><b>Chocas Mar</b><span>Praias na ponta do distrito.</span></li>
+        </ol>
+        <a href="https://maps.app.goo.gl/KYQ2ntfA1DjdooEF8" target="_blank" rel="noopener" class="btn btn-primary reveal d3" style="margin-top:24px">Abrir no Google Maps</a>
+      </div>
+      <iframe class="map reveal d1" title="Localização do Kitanda Lodge em Mossuril" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=-14.959459,40.658428&z=15&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section class="section booking" id="reserva">
+    <div class="wrap booking-grid">
+      <div>
+        <span class="eyebrow reveal">Reserva</span>
+        <h2 class="reveal d1">Diga-nos as datas. Respondemos pelo WhatsApp.</h2>
+        <p class="reveal d2">Preencha o pedido e ele abre já escrito no seu WhatsApp — só precisa de carregar em enviar. Confirmamos disponibilidade e preço consigo directamente.</p>
+        <div class="contact-line reveal d2">
+          <small>WhatsApp e chamadas · Vodacom</small>
+          <a href="https://wa.me/258849018520" target="_blank" rel="noopener">+258 84 901 8520</a>
+        </div>
+        <div class="contact-line reveal d2">
+          <small>Chamadas · Movitel</small>
+          <a href="tel:+258869018520">+258 86 901 8520</a>
+        </div>
+        <p class="reveal d3" style="font-size:.92rem;margin-top:8px">Preço: <b style="color:var(--ink)">2.500 a 3.000 MT por quarto e por noite</b>, consoante o quarto, com pequeno-almoço incluído. Cama extra: preço sob consulta.</p>
+      </div>
+
+      <form id="bookingForm" class="reveal d1" novalidate>
+        <div class="field full">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="O seu nome">
+        </div>
+        <div class="field">
+          <label for="entrada">Entrada</label>
+          <input id="entrada" name="entrada" type="date" required>
+        </div>
+        <div class="field">
+          <label for="saida">Saída</label>
+          <input id="saida" name="saida" type="date" required>
+        </div>
+        <div class="field">
+          <label for="quartos">Quartos</label>
+          <select id="quartos" name="quartos">
+            <option value="1" selected>1 quarto</option><option value="2">2 quartos</option><option value="3">3 quartos</option><option value="4">4 quartos</option><option value="5">5 ou mais</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hospedes">Hóspedes</label>
+          <select id="hospedes" name="hospedes">
+            <option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option><option value="5">5 pessoas</option><option value="6">6 ou mais</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="quarto">Tipo de quarto</label>
+          <select id="quarto" name="quarto">
+            <option>Sem preferência</option><option>Quarto Branco</option><option>Quarto Clássico</option>
+          </select>
+        </div>
+        <label class="field check"><input type="checkbox" id="camaExtra" name="camaExtra"> <span>Preciso de cama extra <small>(preço sob consulta)</small></span></label>
+        <div class="field full">
+          <label for="mensagem">Mensagem <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" placeholder="Hora de chegada, pedidos especiais…"></textarea>
+        </div>
+        <div class="estimate" id="estimate" aria-live="polite"></div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button type="submit" class="btn">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.8C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4Zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
+          Enviar pedido pelo WhatsApp
+        </button>
+        <p class="form-note">O pedido não fica guardado neste site — vai apenas para a conversa de WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="brand"><b>KITANDA</b><small>Lodge · Mossuril</small></a>
+        <p style="max-width:34ch">Alojamento em Mossuril, província de Nampula, Moçambique.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/258849018520" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+258849018520">+258 84 901 8520</a></li>
+          <li><a href="tel:+258869018520">+258 86 901 8520</a></li>
+          <li><a href="https://maps.app.goo.gl/KYQ2ntfA1DjdooEF8" target="_blank" rel="noopener">Ver no mapa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="#quartos">Quartos</a></li>
+          <li><a href="#detalhes">Detalhes</a></li>
+          <li><a href="#onde">Onde estamos</a></li>
+          <li><a href="#reserva">Reserva</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Kitanda Lodge</span>
+      <span>Mossuril · Moçambique</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a class="wa-float" href="https://wa.me/258849018520?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20uma%20reserva%20no%20Kitanda%20Lodge." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp">
+  <span class="tip">Reservar pelo WhatsApp</span>
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3Zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.7-5.8C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4Zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
+  <button class="lb-close" aria-label="Fechar">×</button>
+  <button class="lb-prev" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Seguinte">›</button>
+  <div class="lb-caption"></div>
+</div>
+
+<script>
+(function(){
+  const WA = "258849018520";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Header ao fazer scroll */
+  const header = document.getElementById("header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* Menu mobile */
+  const toggle = document.getElementById("menuToggle");
+  toggle.addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    toggle.setAttribute("aria-expanded", open);
+    header.classList.toggle("scrolled", open || window.scrollY > 40);
+  });
+  document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => {
+    document.body.classList.remove("menu-open"); toggle.setAttribute("aria-expanded", false); onScroll();
+  }));
+
+  /* Carrossel do hero */
+  const hero = document.querySelector(".hero");
+  const slides = [...document.querySelectorAll(".slide")];
+  const dotsBox = document.getElementById("heroDots");
+  const num = document.getElementById("slideNum");
+  let i = 0, timer;
+  slides.forEach((_, n) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Fotografia " + (n + 1));
+    b.addEventListener("click", () => { go(n); restart(); });
+    dotsBox.appendChild(b);
+  });
+  const dots = [...dotsBox.children];
+  function go(n){
+    slides[i].classList.remove("active"); dots[i].classList.remove("active");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("active");
+    void dots[i].offsetWidth; dots[i].classList.add("active");
+    num.textContent = String(i + 1).padStart(2, "0");
+  }
+  function restart(){ clearInterval(timer); if(!reduce) timer = setInterval(() => go(i + 1), 6000); }
+  dots[0].classList.add("active"); restart();
+  hero.addEventListener("mouseenter", () => { clearInterval(timer); hero.classList.add("paused"); });
+  hero.addEventListener("mouseleave", () => { hero.classList.remove("paused"); restart(); });
+  document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : restart());
+  /* deslizar no telemóvel */
+  let x0 = null;
+  hero.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+  hero.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+    x0 = null;
+  });
+
+  /* Entradas suaves das secções */
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* Galeria / lightbox */
+  const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lb-caption");
+  const items = [...document.querySelectorAll("#gallery button")];
+  let k = 0, lastFocus;
+  function show(n){ k = (n + items.length) % items.length; lbImg.src = items[k].dataset.src; lbImg.alt = items[k].dataset.cap; lbCap.textContent = items[k].dataset.cap; }
+  items.forEach((b, n) => b.addEventListener("click", () => { lastFocus = b; show(n); lb.classList.add("open"); lb.querySelector(".lb-close").focus(); }));
+  const close = () => { lb.classList.remove("open"); lastFocus && lastFocus.focus(); };
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); show(k - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); show(k + 1); });
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close(); if (e.key === "ArrowRight") show(k + 1); if (e.key === "ArrowLeft") show(k - 1);
+  });
+
+  /* Botões "Reservar este quarto" pré-seleccionam o quarto */
+  document.querySelectorAll("[data-room]").forEach(a => a.addEventListener("click", () => {
+    document.getElementById("quarto").value = a.dataset.room;
+  }));
+
+  /* Formulário → WhatsApp */
+  const form = document.getElementById("bookingForm");
+  const inEl = document.getElementById("entrada"), outEl = document.getElementById("saida");
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const today = new Date();
+  inEl.min = iso(today);
+  outEl.min = iso(new Date(today.getTime() + 864e5));
+  inEl.addEventListener("change", () => {
+    if (!inEl.value) return;
+    const next = new Date(inEl.value + "T12:00:00"); next.setDate(next.getDate() + 1);
+    outEl.min = iso(next);
+    if (!outEl.value || outEl.value <= inEl.value) outEl.value = iso(next);
+  });
+  const fmt = v => v.split("-").reverse().join("/");
+  const PMIN = 2500, PMAX = 3000;
+  const mt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " MT";
+  const hospLabel = () => form.hospedes.options[form.hospedes.selectedIndex].text;
+  const nights = () => (inEl.value && outEl.value && outEl.value > inEl.value) ? Math.round((new Date(outEl.value) - new Date(inEl.value)) / 864e5) : 0;
+  const est = () => { const n = nights(), q = +form.quartos.value; return n ? `${mt(PMIN*q*n)} a ${mt(PMAX*q*n)}` : "—"; };
+  const estBox = document.getElementById("estimate");
+  function updateEst(){
+    const n = nights(), q = +form.quartos.value, p = +form.hospedes.value;
+    let t = n ? `Estimativa: <b>${mt(PMIN*q*n)} – ${mt(PMAX*q*n)}</b><br>${q}${q===5?"+":""} ${q===1?"quarto":"quartos"} × ${n} ${n===1?"noite":"noites"}, pequeno-almoço incluído.` : "";
+    if (n && form.camaExtra.checked) t += " A cama extra é cobrada à parte.";
+    if (n && p > q * 2 && !form.camaExtra.checked) t += ` Para ${p} pessoas pode precisar de cama extra ou de mais um quarto.`;
+    if (n) t += " O valor final é confirmado pelo WhatsApp.";
+    estBox.innerHTML = t;
+  }
+  [inEl, outEl, form.hospedes, form.quartos, form.camaExtra].forEach(el => el.addEventListener("change", updateEst));
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const err = document.getElementById("formError");
+    const nome = form.nome.value.trim();
+    if (!nome) { err.textContent = "Escreva o seu nome."; form.nome.focus(); return; }
+    if (!inEl.value || !outEl.value) { err.textContent = "Escolha as datas de entrada e saída."; return; }
+    if (outEl.value <= inEl.value) { err.textContent = "A data de saída tem de ser depois da entrada."; return; }
+    err.textContent = "";
+    const noites = Math.round((new Date(outEl.value) - new Date(inEl.value)) / 864e5);
+    let msg = `Olá, Kitanda Lodge! Gostaria de pedir uma reserva.\n\n` +
+      `Nome: ${nome}\nEntrada: ${fmt(inEl.value)}\nSaída: ${fmt(outEl.value)} (${noites} ${noites === 1 ? "noite" : "noites"})\n` +
+      `Hóspedes: ${hospLabel()}\nQuartos: ${form.quartos.options[form.quartos.selectedIndex].text}\nTipo de quarto: ${form.quarto.value}\nCama extra: ${form.camaExtra.checked ? "Sim" : "Não"}\nEstimativa do site: ${est()} (pequeno-almoço incluído${form.camaExtra.checked ? ", sem cama extra" : ""})`;
+    const extra = form.mensagem.value.trim();
+    if (extra) msg += `\n\nNota: ${extra}`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
