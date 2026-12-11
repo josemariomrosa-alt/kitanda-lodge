@@ -15,6 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/por-do-sol.webp" type="image/webp">
+<script>
+/* Modo Passagem de Ano: activo até 31/12/2026 inclusive (hora local do visitante) */
+(function(){var d=new Date(),t=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(t<=20261231)document.documentElement.classList.add("nye-on");})();
+</script>
 
 <style>
 :root{
@@ -86,6 +90,18 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.1;le
 .nye button:hover{transform:translateY(-1px)}
 .nye[hidden],.nye-note[hidden]{display:none}
 .nye-note{background:var(--paper);border-left:3px solid var(--oxblood);padding:12px 14px;font-size:.92rem;margin:4px 0 18px;color:var(--ink)}
+
+/* Faixa e hero da Passagem de Ano */
+.nye-bar,.hero-nye{display:none}
+.nye-on .nye-bar{display:flex;position:fixed;top:0;left:0;right:0;height:40px;z-index:55;background:#E6C98F;color:var(--oxblood-deep);align-items:center;justify-content:center;gap:10px;font-size:.88rem;padding:0 12px;white-space:nowrap;overflow:hidden}
+.nye-bar b{font-weight:600}
+.nye-bar a{font-weight:600;color:var(--oxblood-deep);text-underline-offset:3px}
+.nye-bar .dot{opacity:.5}
+.nye-on .header{top:40px}
+html.nye-on{scroll-padding-top:112px}
+.nye-on .hero-nye{display:block}
+.nye-on .hero-regular,.nye-on .hero-dots,.nye-on .hero-count{display:none}
+.hero-nye h1{max-width:13ch}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink);color:var(--cream)}
@@ -269,6 +285,7 @@ form .btn:hover{background:#178a47}
   .hero-dots{left:24px;right:auto;bottom:24px}
   .hero-content{padding-bottom:64px}
   .hero-count{top:88px}
+  .nye-on .nye-bar{font-size:.82rem;gap:7px}
   form{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr 1fr}
   .facts b{font-size:.95rem}
@@ -285,6 +302,7 @@ form .btn:hover{background:#178a47}
 </head>
 <body>
 
+<div class="nye-bar" role="region" aria-label="Passagem de Ano"><b>Passagem de Ano</b><span class="dot">·</span><span class="nye-count"></span><span class="dot">·</span><a href="#reserva" class="nye-book">Reservar →</a></div>
 <header class="header" id="header">
   <div class="wrap">
     <a href="#inicio" class="brand" aria-label="Kitanda Lodge — início">
@@ -329,13 +347,23 @@ form .btn:hover{background:#178a47}
 
     <div class="hero-content">
       <div class="wrap">
-        <div class="nye" id="nye"><span><b>Passagem de Ano em Mossuril</b> — já aceitamos reservas para 31 de Dezembro.</span><button type="button" class="nye-book">Reservar</button></div><br>
+        <div class="hero-nye">
+          <span class="eyebrow">31 de Dezembro · Mossuril</span>
+          <h1>O último pôr do sol do ano, <em>em Mossuril</em>.</h1>
+          <p>Passe a última noite do ano à beira da baía. Quarto com pequeno-almoço no dia 1, ao preço de sempre: <b>2.500 a 3.000 MT por noite</b>. Para quem quiser festa, há fogo-de-artifício nas Chocas.</p>
+          <div class="hero-actions">
+            <a href="#reserva" class="btn btn-primary nye-book">Reservar a minha noite</a>
+            <a href="#quartos" class="btn btn-ghost">Ver quartos</a>
+          </div>
+        </div>
+        <div class="hero-regular">
         <span class="eyebrow">Mossuril · Nampula · Moçambique</span>
         <h1>Descanse do lado de cá da <em>baía</em>.</h1>
         <p>Quartos limpos, silenciosos e cuidados ao pormenor, a poucos quilómetros da Ilha de Moçambique. <b>Desde 2.500 MT por quarto e por noite, com pequeno-almoço.</b></p>
         <div class="hero-actions">
           <a href="#reserva" class="btn btn-primary">Pedir reserva</a>
           <a href="#quartos" class="btn btn-ghost">Ver quartos</a>
+        </div>
         </div>
       </div>
     </div>
@@ -503,7 +531,7 @@ form .btn:hover{background:#178a47}
       <div>
         <span class="eyebrow reveal">Reserva</span>
         <h2 class="reveal d1">Diga-nos as datas. Respondemos pelo WhatsApp.</h2>
-        <p class="nye-note reveal d2" id="nyeNote"><b>Passagem de Ano:</b> estamos a aceitar reservas para a noite de 31 de Dezembro. <a href="#reserva" class="nye-book" style="color:var(--oxblood);font-weight:600">Preencher datas</a></p>
+        <p class="nye-note reveal d2" id="nyeNote"><b>Passagem de Ano:</b> reservas abertas para a noite de 31 de Dezembro, ao preço normal, com pequeno-almoço no dia 1. <a href="#reserva" class="nye-book" style="color:var(--oxblood);font-weight:600">Preencher datas</a></p>
         <p class="reveal d2">Preencha o pedido e ele abre já escrito no seu WhatsApp — só precisa de carregar em enviar. Confirmamos disponibilidade e preço consigo directamente.</p>
         <div class="contact-line reveal d2">
           <small>WhatsApp e chamadas · Vodacom</small>
@@ -616,6 +644,7 @@ form .btn:hover{background:#178a47}
 <script>
 (function(){
   const WA = "258849018520";
+  const NYE_ON = document.documentElement.classList.contains("nye-on");
   const T = {
     photo: "Fotografia",
     errName: "Escreva o seu nome.",
@@ -630,7 +659,8 @@ form .btn:hover{background:#178a47}
     greet: "Olá, Kitanda Lodge! Gostaria de pedir uma reserva.",
     lName: "Nome", lIn: "Entrada", lOut: "Saída", lGuests: "Hóspedes", lRooms: "Quartos", lType: "Tipo de quarto",
     lBed: "Cama extra", yes: "Sim", no: "Não", lEst: "Estimativa do site", noBed: "sem cama extra",
-    lNote: "Nota", lOcc: "Ocasião", nye: "Passagem de Ano", langLine: ""
+    lNote: "Nota", lOcc: "Ocasião", nye: "Passagem de Ano", langLine: "",
+    days: n => n === 0 ? "é hoje" : n === 1 ? "é amanhã" : `faltam ${n} dias`
   };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -670,7 +700,7 @@ form .btn:hover{background:#178a47}
     void dots[i].offsetWidth; dots[i].classList.add("active");
     num.textContent = String(i + 1).padStart(2, "0");
   }
-  function restart(){ clearInterval(timer); if(!reduce) timer = setInterval(() => go(i + 1), 6000); }
+  function restart(){ clearInterval(timer); if(!reduce && !NYE_ON) timer = setInterval(() => go(i + 1), 6000); }
   dots[0].classList.add("active"); restart();
   hero.addEventListener("mouseenter", () => { clearInterval(timer); hero.classList.add("paused"); });
   hero.addEventListener("mouseleave", () => { hero.classList.remove("paused"); restart(); });
@@ -679,7 +709,7 @@ form .btn:hover{background:#178a47}
   let x0 = null;
   hero.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
   hero.addEventListener("touchend", e => {
-    if (x0 === null) return;
+    if (x0 === null || NYE_ON) return;
     const dx = e.changedTouches[0].clientX - x0;
     if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); restart(); }
     x0 = null;
@@ -759,12 +789,15 @@ form .btn:hover{background:#178a47}
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
-  /* Passagem de Ano: mostra até 1 de Janeiro de 2027 inclusive */
-  const NYE_IN = "2026-12-31", NYE_OUT = "2027-01-01", NYE_UNTIL = "2027-01-01";
+  /* Passagem de Ano (modo decidido no <head>, até 31/12/2026) */
+  const NYE_IN = "2026-12-31", NYE_OUT = "2027-01-01";
   const spansNYE = () => inEl.value && outEl.value && inEl.value <= NYE_IN && outEl.value >= NYE_OUT;
-  if (iso(today) > NYE_UNTIL) {
-    document.querySelectorAll("#nye, #nyeNote").forEach(el => el.hidden = true);
+  if (!NYE_ON) {
+    document.querySelectorAll("#nyeNote").forEach(el => el.hidden = true);
   } else {
+    const d0 = new Date(iso(today) + "T12:00:00"), d1 = new Date(NYE_IN + "T12:00:00");
+    const left = Math.max(0, Math.round((d1 - d0) / 864e5));
+    document.querySelectorAll(".nye-count").forEach(el => el.textContent = T.days(left));
     document.querySelectorAll(".nye-book").forEach(b => b.addEventListener("click", e => {
       e.preventDefault();
       inEl.value = NYE_IN; outEl.value = NYE_OUT;
